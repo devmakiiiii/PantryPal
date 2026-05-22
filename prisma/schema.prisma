@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String   @id @default(uuid())
+  email              String   @unique
+  passwordHash       String
+  firstName          String
+  middleName         String?
+  lastName           String
+  createdAt          DateTime @default(now())
+  items              PantryItem[]
+  expiryReminders    Boolean  @default(true)
+  recipeSuggestions  Boolean  @default(true)
+  sustainabilityTips Boolean  @default(false)
+}
+
+model PantryItem {
+  id          String   @id @default(uuid())
+  userId      String
+  name        String
+  category    String
+  expiryDate  String
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id])
+}

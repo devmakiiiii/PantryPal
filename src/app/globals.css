@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-inter: var(--font-inter);
+
+  --color-secondaryContainer: #d9e6da;
+  --color-tertiaryContainer: #4b575e;
+  --color-surfaceContainer: #eeeeee;
+  --color-onSecondaryFixed: #131e17;
+  --color-onTertiaryContainer: #c0ccd5;
+  --color-onPrimary: #ffffff;
+  --color-secondaryFixedDim: #bdcabf;
+  --color-surfaceContainerHighest: #e2e2e2;
+  --color-surfaceTint: #1b6d24;
+  --color-surfaceContainerHigh: #e8e8e8;
+  --color-tertiaryFixedDim: #bcc8d0;
+  --color-onTertiaryFixedVariant: #3d484f;
+  --color-onSecondaryFixedVariant: #3e4a41;
+  --color-onPrimaryFixed: #002203;
+  --color-secondary: #556158;
+  --color-tertiary: #344046;
+  --color-primary: #00490e;
+  --color-error: #ba1a1a;
+  --color-surfaceVariant: #e2e2e2;
+  --color-successContainer: #cbffc2;
+  --color-inverseOnSurface: #f1f1f1;
+  --color-onPrimaryContainer: #8bdd86;
+  --color-surface: #f9f9f9;
+  --color-secondaryFixed: #d9e6da;
+  --color-surfaceContainerLowest: #ffffff;
+  --color-expiryCritical: #ba1a1a;
+  --color-tertiaryFixed: #d8e4ed;
+  --color-onSecondary: #ffffff;
+  --color-onTertiary: #ffffff;
+  --color-background: #f9f9f9;
+  --color-surfaceDim: #dadada;
+  --color-onSecondaryContainer: #5b675e;
+  --color-inversePrimary: #88d982;
+  --color-outline: #707a6c;
+  --color-onTertiaryFixed: #111d23;
+  --color-onSurfaceVariant: #40493d;
+  --color-onPrimaryFixedVariant: #005312;
+  --color-primaryFixedDim: #88d982;
+  --color-errorContainer: #ffdad6;
+  --color-onErrorContainer: #93000a;
+  --color-onError: #ffffff;
+  --color-onBackground: #1a1c1c;
+  --color-surfaceBright: #f9f9f9;
+  --color-primaryFixed: #a3f69c;
+  --color-surfaceContainerLow: #f3f3f3;
+  --color-expiryWarning: #ff9800;
+  --color-outlineVariant: #bfcaba;
+  --color-onSurface: #1a1c1c;
+  --color-inverseSurface: #2f3131;
+  --color-surfaceBorder: #eceff1;
+  --color-primaryContainer: #0d631b;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-family-inter, "Inter", sans-serif);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.bento-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 8px 30px rgba(38, 50, 56, 0.08);
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse {
+  animation: pulse 4s ease-in-out infinite;
+}
